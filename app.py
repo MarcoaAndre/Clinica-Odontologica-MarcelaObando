@@ -10,7 +10,8 @@ app.secret_key = "clinica_marcela_secret_2026"
 
 # ── CONEXIÓN MONGODB ──────────────────────────────────────────────────────────
 # Reemplaza con tu URI de MongoDB Atlas
-MONGO_URI = "mongodb+srv://<usuario>:<password>@cluster0.mongodb.net/clinica_marcela?retryWrites=true&w=majority"
+import os
+MONGO_URI = os.environ.get("MONGODB_URI", "mongodb+srv://marcoandreolctp:1234@clinicamarcelaobando.qsezwrt.mongodb.net/")
 client = MongoClient(MONGO_URI)
 db = client["clinica_marcela"]
 
