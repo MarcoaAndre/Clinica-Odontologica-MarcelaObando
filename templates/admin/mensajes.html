@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Mensajes · Admin{% endblock %}
+{% block extra_css %}
+<style>
+  .ap{min-height:100vh;padding:90px 5vw 60px;}
+  .atop{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;flex-wrap:wrap;gap:16px;}
+  .atitle{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;}
+  .anav{display:flex;gap:8px;flex-wrap:wrap;}
+  .anav a{padding:8px 16px;border-radius:50px;font-size:0.83rem;font-weight:600;text-decoration:none;transition:all 0.2s;border:1.5px solid rgba(156,163,175,0.3);color:var(--texto-suave);}
+  .anav a:hover,.anav a.on{background:var(--texto);color:white;border-color:var(--texto);}
+  .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;}
+  .mc{background:white;border-radius:16px;padding:22px;box-shadow:var(--sombra);border:1px solid rgba(156,163,175,0.1);transition:transform 0.25s;}
+  .mc:hover{transform:translateY(-4px);}
+  .mc.nr{border-left:3px solid var(--verde);}
+  .mh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+  .mn{font-weight:700;font-size:0.93rem;}
+  .mm{font-size:0.8rem;color:var(--texto-suave);margin-bottom:10px;}
+  .mm span{display:inline-flex;align-items:center;gap:4px;margin-right:10px;}
+  .mb{font-size:0.86rem;color:var(--texto-suave);line-height:1.6;background:var(--fondo);border-radius:8px;padding:11px;}
+  .mdate{font-size:0.73rem;color:var(--gris);margin-top:8px;}
+  .badge{display:inline-block;padding:3px 9px;border-radius:50px;font-size:0.7rem;font-weight:700;}
+  .bn{background:rgba(229,62,62,0.1);color:#9b2c2c;}.br{background:rgba(156,163,175,0.15);color:var(--gris);}
+  .empty{text-align:center;padding:60px;color:var(--gris);}
+</style>
+{% endblock %}
+{% block content %}
+<div class="ap">
+  <div class="atop">
+    <div class="atitle">📩 Mensajes de contacto</div>
+    <nav class="anav">
+      <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+      <a href="{{ url_for('admin_servicios') }}">🦷 Servicios</a>
+      <a href="{{ url_for('admin_mensajes') }}" class="on">📩 Mensajes</a>
+      <a href="{{ url_for('admin_usuarios') }}">👥 Usuarios</a>
+      <a href="{{ url_for('inicio') }}">🌐 Ver sitio</a>
+    </nav>
+  </div>
+  {% if mensajes %}
+  <div class="mg">
+    {% for m in mensajes %}
+    <div class="mc {% if not m.leido %}nr{% endif %}">
+      <div class="mh">
+        <div class="mn">{{ m.nombre }}</div>
+        {% if not m.leido %}<span class="badge bn">🔴 Nuevo</span>{% else %}<span class="badge br">Leído</span>{% endif %}
+      </div>
+      <div class="mm">
+        <span>✉️ {{ m.correo }}</span>
+        {% if m.telefono %}<span>📞 {{ m.telefono }}</span>{% endif %}
+        {% if m.servicio %}<span>🦷 {{ m.servicio }}</span>{% endif %}
+      </div>
+      <div class="mb">{{ m.mensaje }}</div>
+      <div class="mdate">{{ m.fecha.strftime('%d/%m/%Y %H:%M') if m.fecha else '—' }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}<div class="empty">📭 No hay mensajes aún.</div>{% endif %}
+</div>
+{% endblock %}

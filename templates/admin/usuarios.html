@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Usuarios · Admin{% endblock %}
+{% block extra_css %}
+<style>
+  .ap{min-height:100vh;padding:90px 5vw 60px;}
+  .atop{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;flex-wrap:wrap;gap:16px;}
+  .atitle{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;}
+  .anav{display:flex;gap:8px;flex-wrap:wrap;}
+  .anav a{padding:8px 16px;border-radius:50px;font-size:0.83rem;font-weight:600;text-decoration:none;transition:all 0.2s;border:1.5px solid rgba(156,163,175,0.3);color:var(--texto-suave);}
+  .anav a:hover,.anav a.on{background:var(--texto);color:white;border-color:var(--texto);}
+  .sec{background:white;border-radius:18px;padding:26px;box-shadow:var(--sombra);border:1px solid rgba(156,163,175,0.1);}
+  table{width:100%;border-collapse:collapse;font-size:0.86rem;}
+  th{text-align:left;padding:9px 12px;font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gris);border-bottom:2px solid rgba(156,163,175,0.15);}
+  td{padding:11px 12px;border-bottom:1px solid rgba(156,163,175,0.1);color:var(--texto-suave);}
+  tr:last-child td{border-bottom:none;}
+  .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--verde),var(--azul));display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.78rem;}
+  .empty{text-align:center;padding:40px;color:var(--gris);}
+</style>
+{% endblock %}
+{% block content %}
+<div class="ap">
+  <div class="atop">
+    <div class="atitle">👥 Pacientes registrados</div>
+    <nav class="anav">
+      <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+      <a href="{{ url_for('admin_servicios') }}">🦷 Servicios</a>
+      <a href="{{ url_for('admin_mensajes') }}">📩 Mensajes</a>
+      <a href="{{ url_for('admin_usuarios') }}" class="on">👥 Usuarios</a>
+      <a href="{{ url_for('inicio') }}">🌐 Ver sitio</a>
+    </nav>
+  </div>
+  <div class="sec">
+    {% if usuarios %}
+    <table>
+      <thead><tr><th></th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Registrado</th></tr></thead>
+      <tbody>
+        {% for u in usuarios %}
+        <tr>
+          <td><div class="av">{{ u.nombre[0].upper() }}</div></td>
+          <td><strong>{{ u.nombre }}</strong></td>
+          <td>{{ u.correo }}</td>
+          <td>{{ u.telefono or '—' }}</td>
+          <td>{{ u.creado_en.strftime('%d/%m/%Y') if u.creado_en else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="empty">No hay pacientes registrados aún.</div>{% endif %}
+  </div>
+</div>
+{% endblock %}

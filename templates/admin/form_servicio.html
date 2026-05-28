@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if servicio else 'Nuevo' }} Servicio · Admin{% endblock %}
+{% block extra_css %}
+<style>
+  .ap{min-height:100vh;padding:90px 5vw 60px;}
+  .fc{background:white;border-radius:22px;padding:38px;max-width:560px;box-shadow:var(--sombra);border:1px solid rgba(156,163,175,0.1);}
+  .ft{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;margin-bottom:24px;}
+  .fg{display:flex;flex-direction:column;gap:7px;margin-bottom:18px;}
+  .fg label{font-size:0.8rem;font-weight:600;color:var(--texto-suave);}
+  .fg input,.fg textarea,.fg select{padding:11px 14px;border:1.5px solid rgba(156,163,175,0.3);border-radius:11px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--texto);background:var(--fondo);outline:none;transition:border-color 0.2s,box-shadow 0.2s;width:100%;}
+  .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(5,162,197,0.10);}
+  .fg textarea{resize:vertical;min-height:95px;}
+  .fax{display:flex;gap:12px;margin-top:6px;}
+  .bsave{background:linear-gradient(135deg,var(--verde),var(--azul));color:white;padding:12px 26px;border:none;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:0.93rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(114,193,38,0.3);transition:transform 0.2s;}
+  .bsave:hover{transform:translateY(-2px);}
+  .bcancel{background:transparent;border:1.5px solid var(--gris);color:var(--gris);padding:11px 22px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:0.9rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:all 0.2s;}
+  .bcancel:hover{border-color:var(--texto);color:var(--texto);}
+</style>
+{% endblock %}
+{% block content %}
+<div class="ap">
+  <div class="fc">
+    <div class="ft">{{ '✏️ Editar servicio' if servicio else '➕ Nuevo servicio' }}</div>
+    <form method="POST">
+      <div class="fg"><label>Nombre del servicio *</label><input type="text" name="nombre" value="{{ servicio.nombre if servicio else '' }}" placeholder="Ej: Limpieza dental" required/></div>
+      <div class="fg"><label>Icono (emoji)</label><input type="text" name="icono" value="{{ servicio.icono if servicio else '🦷' }}" placeholder="🦷" maxlength="4"/></div>
+      <div class="fg"><label>Categoría</label>
+        <select name="categoria">
+          <option value="">Seleccionar...</option>
+          {% for cat in ['Preventivo','Estético','Restaurativo','Correctivo','Urgencias','Pediátrico'] %}
+            <option value="{{ cat }}" {% if servicio and servicio.categoria == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="fg"><label>Descripción *</label><textarea name="descripcion" placeholder="Describe el servicio..." required>{{ servicio.descripcion if servicio else '' }}</textarea></div>
+      <div class="fax">
+        <button type="submit" class="bsave">💾 Guardar</button>
+        <a href="{{ url_for('admin_servicios') }}" class="bcancel">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

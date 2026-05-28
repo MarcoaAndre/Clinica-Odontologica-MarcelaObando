@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Servicios · Admin{% endblock %}
+{% block extra_css %}
+<style>
+  .ap{min-height:100vh;padding:90px 5vw 60px;}
+  .atop{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;flex-wrap:wrap;gap:16px;}
+  .atitle{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;}
+  .anav{display:flex;gap:8px;flex-wrap:wrap;}
+  .anav a{padding:8px 16px;border-radius:50px;font-size:0.83rem;font-weight:600;text-decoration:none;transition:all 0.2s;border:1.5px solid rgba(156,163,175,0.3);color:var(--texto-suave);}
+  .anav a:hover,.anav a.on{background:var(--texto);color:white;border-color:var(--texto);}
+  .ta{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .btn-add{background:linear-gradient(135deg,var(--verde),var(--azul));color:white;padding:9px 20px;border-radius:50px;font-size:0.86rem;font-weight:600;text-decoration:none;box-shadow:0 4px 12px rgba(114,193,38,0.3);transition:transform 0.2s;}
+  .btn-add:hover{transform:translateY(-2px);}
+  .sec{background:white;border-radius:18px;padding:26px;box-shadow:var(--sombra);border:1px solid rgba(156,163,175,0.1);}
+  table{width:100%;border-collapse:collapse;font-size:0.86rem;}
+  th{text-align:left;padding:9px 12px;font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gris);border-bottom:2px solid rgba(156,163,175,0.15);}
+  td{padding:11px 12px;border-bottom:1px solid rgba(156,163,175,0.1);color:var(--texto-suave);}
+  tr:last-child td{border-bottom:none;}
+  .bsm{padding:5px 13px;border-radius:50px;font-size:0.76rem;font-weight:600;text-decoration:none;transition:all 0.2s;}
+  .be{border:1.5px solid var(--azul);color:var(--azul);}.be:hover{background:var(--azul);color:white;}
+  .bd{border:1.5px solid #e53e3e;color:#e53e3e;margin-left:6px;}.bd:hover{background:#e53e3e;color:white;}
+  .empty{text-align:center;padding:40px;color:var(--gris);}
+</style>
+{% endblock %}
+{% block content %}
+<div class="ap">
+  <div class="atop">
+    <div class="atitle">🦷 Gestión de Servicios</div>
+    <nav class="anav">
+      <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+      <a href="{{ url_for('admin_servicios') }}" class="on">🦷 Servicios</a>
+      <a href="{{ url_for('admin_mensajes') }}">📩 Mensajes</a>
+      <a href="{{ url_for('admin_usuarios') }}">👥 Usuarios</a>
+      <a href="{{ url_for('inicio') }}">🌐 Ver sitio</a>
+    </nav>
+  </div>
+  <div class="ta">
+    <p style="color:var(--gris);font-size:0.88rem;">{{ servicios|length }} servicio(s)</p>
+    <a href="{{ url_for('admin_nuevo_servicio') }}" class="btn-add">+ Nuevo servicio</a>
+  </div>
+  <div class="sec">
+    {% if servicios %}
+    <table>
+      <thead><tr><th>Icono</th><th>Nombre</th><th>Categoría</th><th>Descripción</th><th>Acciones</th></tr></thead>
+      <tbody>
+        {% for s in servicios %}
+        <tr>
+          <td style="font-size:1.3rem">{{ s.icono or '🦷' }}</td>
+          <td><strong>{{ s.nombre }}</strong></td>
+          <td>{{ s.categoria or '—' }}</td>
+          <td>{{ (s.descripcion or '')[:55] }}{% if s.descripcion and s.descripcion|length > 55 %}…{% endif %}</td>
+          <td>
+            <a href="{{ url_for('admin_editar_servicio', id=s._id) }}" class="bsm be">Editar</a>
+            <a href="{{ url_for('admin_eliminar_servicio', id=s._id) }}" class="bsm bd" onclick="return confirm('¿Eliminar este servicio?')">Eliminar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="empty">No hay servicios. <a href="{{ url_for('admin_nuevo_servicio') }}" style="color:var(--verde)">Agrega el primero.</a></div>{% endif %}
+  </div>
+</div>
+{% endblock %}

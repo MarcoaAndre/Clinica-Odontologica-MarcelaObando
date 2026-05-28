@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Mi Cuenta · Clínica Dental Marcela Obando{% endblock %}
+{% block extra_css %}
+<style>
+  .page{min-height:100vh;padding:100px 5vw 60px;background:var(--fondo);}
+  .avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--verde),var(--azul));display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:white;box-shadow:0 8px 24px rgba(114,193,38,0.3);margin-bottom:14px;}
+  .uname{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;}
+  .ubadge{display:inline-block;background:rgba(114,193,38,0.1);border:1px solid rgba(114,193,38,0.3);border-radius:50px;padding:4px 14px;font-size:0.76rem;font-weight:600;color:var(--verde-dark);margin-top:6px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:36px;}
+  .card{background:white;border-radius:18px;padding:24px;box-shadow:var(--sombra);border:1px solid rgba(156,163,175,0.12);}
+  .card h3{font-size:0.76rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--gris);margin-bottom:16px;}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(156,163,175,0.1);}
+  .row:last-child{border-bottom:none;}
+  .rlbl{font-size:0.84rem;color:var(--texto-suave);}
+  .rval{font-size:0.9rem;font-weight:600;color:var(--texto);}
+  .lnk{font-size:0.84rem;font-weight:600;text-decoration:none;}
+</style>
+{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="avatar">{{ usuario.nombre[0].upper() }}</div>
+  <div class="uname">{{ usuario.nombre }}</div>
+  <div class="ubadge">👤 Paciente</div>
+  <div class="grid">
+    <div class="card">
+      <h3>📋 Información personal</h3>
+      <div class="row"><span class="rlbl">Nombre</span><span class="rval">{{ usuario.nombre }}</span></div>
+      <div class="row"><span class="rlbl">Correo</span><span class="rval">{{ usuario.correo }}</span></div>
+      <div class="row"><span class="rlbl">Teléfono</span><span class="rval">{{ usuario.telefono or 'No registrado' }}</span></div>
+      <div class="row"><span class="rlbl">Miembro desde</span><span class="rval">{{ usuario.creado_en.strftime('%d/%m/%Y') if usuario.creado_en else '—' }}</span></div>
+    </div>
+    <div class="card">
+      <h3>🔗 Accesos rápidos</h3>
+      <div class="row"><span class="rlbl">Ver servicios</span><a href="{{ url_for('inicio') }}#servicios" class="lnk" style="color:var(--azul);">Ver →</a></div>
+      <div class="row"><span class="rlbl">Contactar clínica</span><a href="{{ url_for('inicio') }}#contacto" class="lnk" style="color:var(--azul);">Ir →</a></div>
+      <div class="row"><span class="rlbl">Volver al inicio</span><a href="{{ url_for('inicio') }}" class="lnk" style="color:var(--verde);">Inicio →</a></div>
+      <div class="row"><span class="rlbl">Cerrar sesión</span><a href="{{ url_for('logout') }}" class="lnk" style="color:#e53e3e;">Salir →</a></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

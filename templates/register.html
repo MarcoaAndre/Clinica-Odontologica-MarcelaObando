@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Crear Cuenta · Clínica Dental Marcela Obando{% endblock %}
+{% block extra_css %}
+<style>
+  .auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:90px 20px 40px;background:radial-gradient(ellipse 60% 50% at 20% 20%,rgba(114,193,38,0.08) 0%,transparent 60%),var(--fondo);}
+  .auth-card{background:white;border-radius:28px;padding:46px 42px;width:100%;max-width:500px;box-shadow:0 20px 60px rgba(114,193,38,0.12);animation:fadeUp 0.5s ease both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .auth-header{text-align:center;margin-bottom:28px;}
+  .auth-icon{width:66px;height:66px;background:linear-gradient(135deg,var(--verde),var(--azul));border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px;box-shadow:0 8px 24px rgba(114,193,38,0.3);}
+  .auth-title{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;color:var(--texto);margin-bottom:5px;}
+  .auth-sub{font-size:0.87rem;color:var(--gris);}
+  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+  .fg label{font-size:0.8rem;font-weight:600;color:var(--texto-suave);}
+  .iw{position:relative;}
+  .ii{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none;}
+  .fg input{width:100%;padding:11px 13px 11px 38px;border:1.5px solid rgba(156,163,175,0.3);border-radius:11px;font-family:'DM Sans',sans-serif;font-size:0.89rem;color:var(--texto);background:var(--fondo);outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+  .fg input:focus{border-color:var(--verde);box-shadow:0 0 0 3px rgba(114,193,38,0.10);}
+  .btn-auth{width:100%;padding:14px;border:none;border-radius:50px;background:linear-gradient(135deg,var(--verde),var(--azul));color:white;font-family:'DM Sans',sans-serif;font-size:0.97rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(114,193,38,0.3);transition:transform 0.2s,box-shadow 0.2s;}
+  .btn-auth:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(114,193,38,0.4);}
+  .terms{font-size:0.76rem;color:var(--gris);text-align:center;margin-top:12px;line-height:1.5;}
+  .divider{text-align:center;margin:18px 0;color:var(--gris);font-size:0.8rem;position:relative;}
+  .divider::before,.divider::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:rgba(156,163,175,0.25);}
+  .divider::before{left:0}.divider::after{right:0}
+  .auth-footer{text-align:center;font-size:0.86rem;color:var(--texto-suave);}
+  .auth-footer a{color:var(--verde);font-weight:600;text-decoration:none;}
+  .auth-footer a:hover{text-decoration:underline;}
+  @media(max-width:480px){.auth-card{padding:30px 20px;}.f-row{grid-template-columns:1fr;}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-icon">👤</div>
+      <h1 class="auth-title">Crear cuenta</h1>
+      <p class="auth-sub">Regístrate para agendar citas y más</p>
+    </div>
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="f-row">
+        <div class="fg"><label>Nombre *</label><div class="iw"><span class="ii">👤</span><input type="text" name="nombre" placeholder="Su nombre" required/></div></div>
+        <div class="fg"><label>Teléfono</label><div class="iw"><span class="ii">📞</span><input type="tel" name="telefono" placeholder="0000-0000"/></div></div>
+      </div>
+      <div class="fg"><label>Correo electrónico *</label><div class="iw"><span class="ii">✉️</span><input type="email" name="correo" placeholder="correo@ejemplo.com" required/></div></div>
+      <div class="f-row">
+        <div class="fg"><label>Contraseña *</label><div class="iw"><span class="ii">🔒</span><input type="password" name="password" placeholder="Mín. 6 caracteres" required/></div></div>
+        <div class="fg"><label>Confirmar *</label><div class="iw"><span class="ii">🔑</span><input type="password" name="confirmar" placeholder="Repite la contraseña" required/></div></div>
+      </div>
+      <button type="submit" class="btn-auth">Crear mi cuenta →</button>
+      <p class="terms">Al registrarte aceptas recibir comunicaciones de la Clínica Dental Marcela Obando S.</p>
+    </form>
+    <div class="divider">o</div>
+    <div class="auth-footer">¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Iniciar sesión</a></div>
+  </div>
+</div>
+{% endblock %}

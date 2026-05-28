@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Clínica Dental Marcela Obando S.{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--verde:#72C126;--azul:#05A2C5;--verde-dark:#5aa01e;--azul-dark:#0487a5;--fondo:#f8fffe;--texto:#1a2e1a;--texto-suave:#4a5568;--gris:#9CA3AF;--sombra:0 4px 24px rgba(5,162,197,0.10);}
+    *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{font-family:"DM Sans",sans-serif;background:var(--fondo);color:var(--texto);overflow-x:hidden;}
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(14px);border-bottom:2px solid rgba(114,193,38,0.15);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:68px;transition:box-shadow 0.3s;}
+    .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--verde),var(--azul));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 12px rgba(114,193,38,0.3);}
+    .logo-text{font-family:"Playfair Display",serif;font-size:1rem;font-weight:700;color:var(--texto);line-height:1.2;}
+    .logo-text span{color:var(--verde);}
+    .nav-links{display:flex;gap:24px;list-style:none;align-items:center;}
+    .nav-links a{text-decoration:none;font-size:0.9rem;font-weight:500;color:var(--texto-suave);transition:color 0.2s;position:relative;}
+    .nav-links a:not(.btn-nav)::after{content:"";position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--verde);transform:scaleX(0);transition:transform 0.25s;border-radius:2px;}
+    .nav-links a:not(.btn-nav):hover{color:var(--verde);}
+    .nav-links a:not(.btn-nav):hover::after{transform:scaleX(1);}
+    .nav-user{display:flex;align-items:center;gap:10px;}
+    .nav-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--verde),var(--azul));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.85rem;}
+    .nav-name{font-size:0.88rem;font-weight:600;color:var(--texto);}
+    .nav-role{font-size:0.72rem;color:var(--gris);}
+    .btn-nav{padding:8px 18px;border-radius:50px;font-size:0.84rem;font-weight:600;text-decoration:none;transition:all 0.2s;}
+    .btn-login{border:1.5px solid var(--azul);color:var(--azul);}
+    .btn-login:hover{background:var(--azul);color:white;}
+    .btn-register{background:linear-gradient(135deg,var(--verde),var(--azul));color:white !important;box-shadow:0 4px 12px rgba(114,193,38,0.3);}
+    .btn-register:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(114,193,38,0.4);}
+    .btn-logout{border:1.5px solid var(--gris);color:var(--gris);}
+    .btn-logout:hover{border-color:#e53e3e;color:#e53e3e;}
+    .btn-admin{background:var(--texto);color:white !important;}
+    .btn-admin:hover{background:#2d4a2d;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--texto);border-radius:2px;}
+    /* FLASH */
+    .flashes{position:fixed;top:76px;right:20px;z-index:200;display:flex;flex-direction:column;gap:8px;max-width:360px;}
+    .flash{padding:14px 18px;border-radius:12px;font-size:0.88rem;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,0.12);animation:slideIn 0.3s ease;display:flex;align-items:center;gap:10px;}
+    .flash-success{background:#f0fff4;border:1px solid #68d391;color:#276749;}
+    .flash-danger{background:#fff5f5;border:1px solid #fc8181;color:#9b2c2c;}
+    .flash-warning{background:#fffbeb;border:1px solid #f6ad55;color:#744210;}
+    .flash-info{background:#ebf8ff;border:1px solid #63b3ed;color:#2a69ac;}
+    .flash-close{margin-left:auto;cursor:pointer;opacity:0.6;background:none;border:none;font-size:1rem;}
+    @keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+    /* FOOTER */
+    footer{background:var(--texto);color:rgba(255,255,255,0.7);padding:48px 5vw 28px;}
+    .footer-inner{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:28px;}
+    .footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;text-decoration:none;}
+    .footer-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--verde),var(--azul));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+    .footer-logo-text{font-family:"Playfair Display",serif;font-size:0.95rem;font-weight:700;color:white;line-height:1.2;}
+    .footer-desc{font-size:0.85rem;line-height:1.7;color:rgba(255,255,255,0.5);max-width:240px;}
+    .footer-col h4{font-size:0.82rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:white;margin-bottom:16px;}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+    .footer-links a{font-size:0.87rem;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s;}
+    .footer-links a:hover{color:var(--verde);}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:0.78rem;color:rgba(255,255,255,0.35);}
+    .footer-bottom span{color:var(--verde);}
+    @media(max-width:768px){
+      .nav-links{display:none;}.hamburger{display:flex;}
+      .nav-links.open{display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:white;padding:20px 5vw 28px;box-shadow:0 12px 32px rgba(0,0,0,0.08);gap:16px;}
+      .footer-inner{grid-template-columns:1fr;gap:28px;}
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+<nav id="navbar">
+  <a href="{{ url_for('inicio') }}" class="nav-logo">
+    <div class="logo-icon">🦷</div>
+    <div class="logo-text">Clínica Dental<br><span>Marcela Obando S.</span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+    <li><a href="{{ url_for('inicio') }}#servicios">Servicios</a></li>
+    <li><a href="{{ url_for('inicio') }}#nosotros">Nosotros</a></li>
+    <li><a href="{{ url_for('inicio') }}#contacto">Contacto</a></li>
+    {% if session.get('usuario_id') %}
+      {% if session.get('rol') == 'admin' %}
+        <li><a href="{{ url_for('admin_dashboard') }}" class="btn-nav btn-admin">⚙️ Admin</a></li>
+      {% else %}
+        <li><a href="{{ url_for('mi_cuenta') }}">Mi cuenta</a></li>
+      {% endif %}
+      <li>
+        <div class="nav-user">
+          <div class="nav-avatar">{{ session.get('nombre','U')[0].upper() }}</div>
+          <div><div class="nav-name">{{ session.get('nombre') }}</div><div class="nav-role">{{ 'Administrador' if session.get('rol')=='admin' else 'Paciente' }}</div></div>
+        </div>
+      </li>
+      <li><a href="{{ url_for('logout') }}" class="btn-nav btn-logout">Salir</a></li>
+    {% else %}
+      <li><a href="{{ url_for('login') }}" class="btn-nav btn-login">Iniciar sesión</a></li>
+      <li><a href="{{ url_for('register') }}" class="btn-nav btn-register">Registrarse</a></li>
+    {% endif %}
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flashes">
+    {% for cat, msg in messages %}
+    <div class="flash flash-{{ cat }}">
+      <span>{{ msg }}</span>
+      <button class="flash-close" onclick="this.parentElement.remove()">✕</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="{{ url_for('inicio') }}" class="footer-logo">
+        <div class="footer-logo-icon">🦷</div>
+        <div class="footer-logo-text">Clínica Dental<br>Marcela Obando S.</div>
+      </a>
+      <p class="footer-desc">Atención odontológica profesional con calidez humana y tecnología moderna.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul class="footer-links">
+        <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+        <li><a href="{{ url_for('inicio') }}#servicios">Servicios</a></li>
+        <li><a href="{{ url_for('inicio') }}#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Cuenta</h4>
+      <ul class="footer-links">
+        {% if session.get('usuario_id') %}
+          <li><a href="{{ url_for('mi_cuenta') }}">Mi cuenta</a></li>
+          <li><a href="{{ url_for('logout') }}">Cerrar sesión</a></li>
+        {% else %}
+          <li><a href="{{ url_for('login') }}">Iniciar sesión</a></li>
+          <li><a href="{{ url_for('register') }}">Registrarse</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Clínica Dental Marcela Obando S. Todos los derechos reservados.</p>
+    <p>Desarrollado por <span>Equipo CTP Aserrí</span> · Desarrollo Web 2026</p>
+  </div>
+</footer>
+<script>
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').style.boxShadow=window.scrollY>20?'0 4px 24px rgba(0,0,0,0.08)':'none';});
+  setTimeout(()=>{document.querySelectorAll('.flash').forEach(f=>f.remove());},5000);
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

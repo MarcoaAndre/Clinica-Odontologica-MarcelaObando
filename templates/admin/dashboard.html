@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Admin{% endblock %}
+{% block extra_css %}
+<style>
+  .ap{min-height:100vh;padding:90px 5vw 60px;}
+  .atop{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;flex-wrap:wrap;gap:16px;}
+  .atitle{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;}
+  .asub{font-size:0.88rem;color:var(--gris);margin-top:3px;}
+  .anav{display:flex;gap:8px;flex-wrap:wrap;}
+  .anav a{padding:8px 16px;border-radius:50px;font-size:0.83rem;font-weight:600;text-decoration:none;transition:all 0.2s;border:1.5px solid rgba(156,163,175,0.3);color:var(--texto-suave);}
+  .anav a:hover,.anav a.on{background:var(--texto);color:white;border-color:var(--texto);}
+  .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-bottom:36px;}
+  .sc{background:white;border-radius:18px;padding:24px;box-shadow:var(--sombra);border:1px solid rgba(156,163,175,0.1);transition:transform 0.25s;}
+  .sc:hover{transform:translateY(-4px);}
+  .si{font-size:1.9rem;margin-bottom:10px;}
+  .sn{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;line-height:1;}
+  .sv{color:var(--verde)}.sb{color:var(--azul)}.sr{color:#e53e3e}
+  .sl{font-size:0.78rem;color:var(--gris);margin-top:5px;text-transform:uppercase;letter-spacing:0.05em;font-weight:600;}
+  .sec{background:white;border-radius:18px;padding:26px;box-shadow:var(--sombra);border:1px solid rgba(156,163,175,0.1);}
+  .sec h2{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:18px;}
+  table{width:100%;border-collapse:collapse;font-size:0.86rem;}
+  th{text-align:left;padding:9px 12px;font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gris);border-bottom:2px solid rgba(156,163,175,0.15);}
+  td{padding:11px 12px;border-bottom:1px solid rgba(156,163,175,0.1);color:var(--texto-suave);}
+  tr:last-child td{border-bottom:none;}
+  .badge{display:inline-block;padding:3px 9px;border-radius:50px;font-size:0.7rem;font-weight:700;}
+  .bn{background:rgba(229,62,62,0.1);color:#9b2c2c;}.br{background:rgba(156,163,175,0.15);color:var(--gris);}
+  .empty{text-align:center;padding:36px;color:var(--gris);font-size:0.88rem;}
+</style>
+{% endblock %}
+{% block content %}
+<div class="ap">
+  <div class="atop">
+    <div><div class="atitle">⚙️ Panel de Administración</div><div class="asub">Bienvenido/a, {{ session.get('nombre') }}</div></div>
+    <nav class="anav">
+      <a href="{{ url_for('admin_dashboard') }}" class="on">📊 Dashboard</a>
+      <a href="{{ url_for('admin_servicios') }}">🦷 Servicios</a>
+      <a href="{{ url_for('admin_mensajes') }}">📩 Mensajes</a>
+      <a href="{{ url_for('admin_usuarios') }}">👥 Usuarios</a>
+      <a href="{{ url_for('inicio') }}">🌐 Ver sitio</a>
+    </nav>
+  </div>
+  <div class="sg">
+    <div class="sc"><div class="si">👥</div><div class="sn sv">{{ total_usuarios }}</div><div class="sl">Pacientes registrados</div></div>
+    <div class="sc"><div class="si">📩</div><div class="sn sb">{{ total_mensajes }}</div><div class="sl">Mensajes recibidos</div></div>
+    <div class="sc"><div class="si">🔔</div><div class="sn sr">{{ mensajes_nuevos }}</div><div class="sl">Sin leer</div></div>
+    <div class="sc"><div class="si">🦷</div><div class="sn sv">{{ total_servicios }}</div><div class="sl">Servicios activos</div></div>
+  </div>
+  <div class="sec">
+    <h2>📩 Mensajes recientes</h2>
+    {% if mensajes_recientes %}
+    <table>
+      <thead><tr><th>Nombre</th><th>Correo</th><th>Servicio</th><th>Mensaje</th><th>Estado</th></tr></thead>
+      <tbody>
+        {% for m in mensajes_recientes %}
+        <tr>
+          <td><strong>{{ m.nombre }}</strong></td>
+          <td>{{ m.correo }}</td>
+          <td>{{ m.servicio or '—' }}</td>
+          <td>{{ m.mensaje[:55] }}{% if m.mensaje|length > 55 %}…{% endif %}</td>
+          <td>{% if not m.leido %}<span class="badge bn">🔴 Nuevo</span>{% else %}<span class="badge br">Leído</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="empty">No hay mensajes aún.</div>{% endif %}
+  </div>
+</div>
+{% endblock %}
